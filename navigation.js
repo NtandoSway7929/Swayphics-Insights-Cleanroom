@@ -7,6 +7,25 @@
     const navigation = header && header.querySelector(".primary-navigation");
     if (!header || !toggle || !navigation) return;
 
+    // Keep the Funding & Business Opportunities directory discoverable
+    // from every Insights page, not only from the footer or directory itself.
+    const fundingPath = "/funding-business-opportunities/";
+    let fundingLink = navigation.querySelector('a[href="' + fundingPath + '"]');
+    if (!fundingLink) {
+      fundingLink = document.createElement("a");
+      fundingLink.href = fundingPath;
+      fundingLink.textContent = "Funding & Business Opportunities";
+      const studioLink = navigation.querySelector(".studio-link");
+      navigation.insertBefore(fundingLink, studioLink || null);
+    }
+
+    const currentPath = window.location && window.location.pathname;
+    if (currentPath && currentPath.indexOf(fundingPath) === 0) {
+      fundingLink.setAttribute("aria-current", "page");
+    } else if (fundingLink.getAttribute("aria-current") === "page") {
+      fundingLink.removeAttribute("aria-current");
+    }
+
     function setMenuOpen(open) {
       header.classList.toggle("menu-open", Boolean(open));
       toggle.setAttribute("aria-expanded", String(Boolean(open)));
