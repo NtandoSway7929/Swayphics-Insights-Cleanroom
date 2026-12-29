@@ -11,7 +11,7 @@
     // from every Insights page, not only from the footer or directory itself.
     const fundingPath = "/funding-business-opportunities/";
     let fundingLink = navigation.querySelector('a[href="' + fundingPath + '"]');
-    if (!fundingLink) {
+    if (!fundingLink && typeof document.createElement === "function") {
       fundingLink = document.createElement("a");
       fundingLink.href = fundingPath;
       fundingLink.textContent = "Funding & Business Opportunities";
@@ -20,9 +20,9 @@
     }
 
     const currentPath = window.location && window.location.pathname;
-    if (currentPath && currentPath.indexOf(fundingPath) === 0) {
+    if (fundingLink && currentPath && currentPath.indexOf(fundingPath) === 0) {
       fundingLink.setAttribute("aria-current", "page");
-    } else if (fundingLink.getAttribute("aria-current") === "page") {
+    } else if (fundingLink && fundingLink.getAttribute("aria-current") === "page") {
       fundingLink.removeAttribute("aria-current");
     }
 
