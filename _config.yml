@@ -1,0 +1,4 @@
+# Public GitHub Pages output must not include the internal research workspace.
+# The public funding directory is generated separately at data/funding-opportunities.json.
+exclude:
+  - research

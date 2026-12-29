@@ -1,0 +1,17 @@
+/* Business-presence feedback uses the Insights violet and cyan palette. */
+.presence-status:not(:empty) {
+  min-height: 0;
+  margin: 14px auto 0;
+  padding: 15px 17px;
+  border: 1px solid rgba(140,82,255,.52);
+  border-radius: 8px;
+  background: linear-gradient(105deg, rgba(140,82,255,.10), rgba(92,225,230,.15));
+  color: #242630;
+  font-size: .96rem;
+  font-weight: 650;
+  line-height: 1.65;
+}
+.presence-status:empty { display: none; }
+@media(max-width:680px) {
+  .presence-status:not(:empty) { padding: 13px 14px; font-size: .91rem; }
+}

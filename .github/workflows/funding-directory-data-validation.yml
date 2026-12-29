@@ -1,0 +1,30 @@
+name: Funding directory public-feed validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/funding-opportunities.json"
+      - "scripts/funding-directory/**"
+      - ".github/workflows/funding-directory-data-validation.yml"
+  pull_request:
+    paths:
+      - "data/funding-opportunities.json"
+      - "scripts/funding-directory/**"
+      - ".github/workflows/funding-directory-data-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-public-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out public site
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate the published feed only
+        run: node scripts/funding-directory/validate-public-funding-feed.cjs data/funding-opportunities.json

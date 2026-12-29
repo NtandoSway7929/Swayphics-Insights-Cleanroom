@@ -1,0 +1,43 @@
+name: Validate Swayphics Insights
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test shared mobile navigation behaviour and cache-busting
+        run: node --test tests/mobile-navigation.test.cjs
+
+      - name: Check analytics JavaScript syntax
+        run: node --check analytics.js
+
+      - name: Check shared experience JavaScript syntax
+        run: node --check experience.js
+
+      - name: Check consent test syntax
+        run: node --check tests/consent-cookie.test.cjs
+
+      - name: Test shared cookie consent
+        run: node tests/consent-cookie.test.cjs
+
+      - name: Test homepage Featured Reads
+        run: node --test tests/featured-reads.test.cjs
+
+      - name: Test UI divider cleanup
+        run: node --test tests/ui-divider-cleanup.test.cjs
+
+      - name: Test intelligent discovery and motion
+        run: node --test tests/intelligent-experience.test.cjs

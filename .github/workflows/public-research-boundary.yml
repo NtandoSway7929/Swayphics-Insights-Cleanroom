@@ -1,0 +1,21 @@
+name: Public/private repository boundary
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  public-boundary:
+    name: Block private research paths
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Reject tracked research directories
+        run: node scripts/funding-directory/validate-public-boundary.cjs
