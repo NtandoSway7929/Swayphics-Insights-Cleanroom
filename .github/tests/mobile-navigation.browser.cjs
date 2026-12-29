@@ -185,7 +185,7 @@ async function check(label, action) {
         navigation: document.querySelector('script[src*="/navigation.js"]')?.getAttribute("src")
       }));
       assert.match(assets.stylesheet || "", /20261221-tool-promo-mobile-spacing-1/);
-      assert.match(assets.navigation || "", /20261221-mobile-nav-fix-1/);
+      assert.match(assets.navigation || "", /20261229-fbo-primary-nav-1/);
     });
   } finally {
     await browser.close();
